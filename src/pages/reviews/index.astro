@@ -1,0 +1,6 @@
+---
+import Layout from '../../ui/Layout.astro';
+import {getCollection} from 'astro:content';
+const reviews=(await getCollection('reviews')).sort((a,b)=>b.data.date.localeCompare(a.data.date));
+---
+<Layout title="Reviews" description="Real-world tests of AI tools."><section class="article"><h1>Reviews</h1>{reviews.map(r=><article class="line"><h2><a href={'/reviews/'+r.id+'/'}>{r.data.title}</a></h2><p>{r.data.summary}</p></article>)}</section></Layout>

@@ -1,0 +1,24 @@
+{
+  "main_module": "worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "bindings": [
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "METRICS",
+      "type": "analytics_engine",
+      "dataset": "toolmatchbook_events"
+    }
+  ],
+  "assets": {
+    "config": {
+      "html_handling": "auto-trailing-slash",
+      "not_found_handling": "404-page",
+      "run_worker_first": [
+        "/api/event"
+      ]
+    }
+  }
+}

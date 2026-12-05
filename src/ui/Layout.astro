@@ -1,0 +1,23 @@
+---
+import './style.css';
+const {title, description, noindex=false}=Astro.props;
+const href=Astro.url.pathname;
+const canonical=new URL(href,Astro.site);
+const nav=[['/','Home'],['/reviews/','Reviews'],['/methodology/','Methodology']];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title === 'Tool Matchbook' ? title : title+' | Tool Matchbook'}</title>
+<meta name="description" content={description}><link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:type" content={href.startsWith('/reviews/') && href!='/reviews/' ? 'article':'website'}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{noindex && <meta name="robots" content="noindex">}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="shell top"><a class="wordmark" href="/"><img src="/favicon.svg" width="34" height="34" alt="">Tool Matchbook</a><nav aria-label="Main navigation">{nav.map(([url,name])=><a href={url} aria-current={href===url||(url==='/reviews/'&&href.startsWith(url))?'page':undefined}>{name}</a>)}</nav></header>
+<main class="shell" id="content"><slot /></main>
+<footer class="shell foot"><span>Tool Matchbook · Independent AI tool field notes</span><a href="/disclosure/">Disclosure & privacy</a></footer>
+</body></html>

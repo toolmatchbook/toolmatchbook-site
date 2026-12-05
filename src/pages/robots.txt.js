@@ -1,0 +1,1 @@
+export const GET=()=>new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://toolmatchbook.cc.cd/sitemap.xml\n',{headers:{'Content-Type':'text/plain'}});

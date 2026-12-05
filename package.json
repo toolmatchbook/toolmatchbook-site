@@ -1,0 +1,13 @@
+{
+  "name": "toolmatchbook-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "test": "node --test",
+    "dev": "astro dev"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}

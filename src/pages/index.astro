@@ -1,0 +1,10 @@
+---
+import Layout from '../ui/Layout.astro';
+import {getCollection} from 'astro:content';
+import {tools} from '../tools.mjs';
+const [r]=(await getCollection('reviews')).sort((a,b)=>b.data.date.localeCompare(a.data.date));
+---
+<Layout title="Tool Matchbook" description="Independent AI tool reviews based on small, real-world tests.">
+<section class="hero"><div><h1>Find the AI tool that fits the job.</h1><p class="lede">Small, real-world tests of AI tools. We show what finished the job, what got in the way, and what one test can’t tell you.</p><a class="btn" href={'/reviews/'+r.id+'/'}>Read the first field test ↗</a></div>
+<aside class="scorecard" aria-label="Latest test results"><p class="meta">Latest test · AI coding CLIs</p><dl>{r.data.tools.map(x=><div><dt>{tools[x.id].name}</dt><dd>{x.result}</dd></div>)}</dl><p class="fine">One short writing task, not a coding benchmark.</p></aside></section>
+<section class="line"><h2>How we review</h2><p>The same brief where possible, clear scoring, and no pretending a single run settles the question.</p><a href="/methodology/">Read the methodology →</a></section></Layout>

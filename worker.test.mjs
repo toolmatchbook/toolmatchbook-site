@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import worker,{eventFields} from './worker.mjs';
+const base={event:'tool_click',review:'ai-coding-cli-test',source:'threads',tool:'kilo'};
+test('allowlists fields without identifiers',()=>{assert.deepEqual(eventFields(base),['tool_click','ai-coding-cli-test','threads','kilo']);assert.equal(eventFields({...base,tool:'__proto__'}),undefined);assert.equal(eventFields({...base,ip:'1.2.3.4'}),undefined);assert.equal(eventFields({...base,source:'raw referrer'}),undefined);});
+const url='https://toolmatchbook.cc.cd';
+const send=(body,origin=url)=>new Request(url+'/api/event',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
+test('stores only allowlisted data and rejects cross-origin and oversize inputs',async()=>{let got;const env={METRICS:{writeDataPoint:D=>{got=D}}};assert.equal((await worker.fetch(send(base),env)).status,204);assert.deepEqual(got.blobs,['tool_click','ai-coding-cli-test','threads','kilo']);assert.equal((await worker.fetch(send(base,'https://elsewhere.example'),env)).status,403);assert.equal((await worker.fetch(send({...base,tool:'x'.repeat(600)}),env)).status,413);});
