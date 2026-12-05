@@ -7,14 +7,14 @@
       "type": "assets"
     },
     {
-      "name": "METRICS",
+      "name": "Analytics",
       "type": "analytics_engine",
-      "dataset": "toolmatchbook_events"
+      "dataset": "Analytics"
     }
   ],
   "assets": {
     "config": {
-      "html_handling": "auto-trailing-slash",
+      "html_handling": "force-trailing-slash",
       "not_found_handling": "404-page",
       "run_worker_first": [
         "/api/event"

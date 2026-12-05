@@ -20,8 +20,8 @@ export default {async fetch(request,env){
   const reader=request.body.getReader();const decoder=new TextDecoder();let bytes=0,value='';
   for(;;){const part=await reader.read();if(part.done)break;bytes+=part.value.length;if(bytes>512){await reader.cancel();return done(413);}value+=decoder.decode(part.value,{stream:true});}
   const fields=eventFields(JSON.parse(value+decoder.decode()));if(!fields)return done(400);
-  if(!env.METRICS)return done(503);
-  env.METRICS.writeDataPoint({blobs:fields,indexes:[fields[1]],doubles:[1]});
+  if(!env.Analytics)return done(503);
+  env.Analytics.writeDataPoint({blobs:fields,indexes:[fields[1]],doubles:[1]});
   return done(204);
  }catch{return done(400);}
 }};
